@@ -97,6 +97,7 @@ export const navItems = [
   { href: '/#about', label: 'About' },
   { href: '/services', label: 'Services' },
   { href: '/projects', label: 'Projects' },
+  { href: '/payment-details', label: 'Payment Details' },
   { href: '/suppliers', label: 'Suppliers' },
   { href: '/clients', label: 'Clients' },
   { href: '/contact', label: 'Contact' },
