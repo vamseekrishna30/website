@@ -19,7 +19,7 @@ export const projects: Project[] = [
     image: '/images/projects/02-tgi-eden-phase-1-melayanambakkam.jpg',
   },
   {
-    name: 'BHEL Nagar',
+    name: 'Residential Apartments BHEL Nagar, Melayanambakkam',
     category: 'Residential apartments',
     period: '2011-12',
     image: '/images/projects/03-tgi-eden-phase-2-melayanambakkam.jpg',
