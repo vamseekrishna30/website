@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-dm-serif), ui-serif, Georgia, serif;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-bronze: var(--bronze);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Light only: ivory paper, charcoal ink, muted bronze accent. */
+:root {
+  color-scheme: light;
+  --background: oklch(0.972 0.008 80);
+  --foreground: oklch(0.22 0.006 60);
+  --card: oklch(0.995 0.002 80);
+  --card-foreground: oklch(0.22 0.006 60);
+  --popover: oklch(0.995 0.002 80);
+  --popover-foreground: oklch(0.22 0.006 60);
+  --primary: oklch(0.22 0.006 60);
+  --primary-foreground: oklch(0.972 0.008 80);
+  --secondary: oklch(0.94 0.01 78);
+  --secondary-foreground: oklch(0.22 0.006 60);
+  --muted: oklch(0.94 0.01 78);
+  --muted-foreground: oklch(0.48 0.01 60);
+  --accent: oklch(0.56 0.08 55);
+  --accent-foreground: oklch(0.995 0.002 80);
+  --bronze: oklch(0.56 0.08 55);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.88 0.012 75);
+  --input: oklch(0.88 0.012 75);
+  --ring: oklch(0.56 0.08 55);
+  --radius: 0.25rem;
+  --glass: oklch(0.995 0.002 80 / 0.34);
+  --glass-strong: oklch(0.995 0.002 80 / 0.5);
+  --glass-edge: oklch(1 0 0 / 0.9);
+  --glass-sheen: oklch(1 0 0 / 0.55);
+  --glass-shadow: oklch(0.22 0.006 60 / 0.16);
+  --grid-line: oklch(0.56 0.08 55 / 0.13);
+  --glass-dark: oklch(0.22 0.006 60 / 0.28);
+  --glass-dark-edge: oklch(1 0 0 / 0.28);
+  --glass-dark-sheen: oklch(1 0 0 / 0.16);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    /* Faint blueprint grid gives the frosted panels something to refract. */
+    background-image:
+      radial-gradient(60rem 40rem at 85% -10%, oklch(0.56 0.08 55 / 0.18), transparent 70%),
+      radial-gradient(50rem 36rem at 0% 100%, oklch(0.56 0.08 55 / 0.12), transparent 70%),
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    background-attachment: fixed;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.22em];
+  color: var(--eyebrow-color, var(--color-muted-foreground));
+}
+
+/* Section laid over a full-bleed photograph: light text, smoked-glass panels. */
+@utility on-photo {
+  color: var(--primary-foreground);
+  --eyebrow-color: oklch(1 0 0 / 0.72);
+}
+
+@utility glass {
+  background-color: var(--glass);
+  background-image: linear-gradient(135deg, var(--glass-sheen), transparent 45%);
+  border: 1px solid var(--glass-edge);
+  border-radius: 0.75rem;
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 -1px 0 oklch(1 0 0 / 0.25),
+    0 20px 48px -20px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+}
+
+@utility glass-strong {
+  background-color: var(--glass-strong);
+  background-image: linear-gradient(135deg, var(--glass-sheen), transparent 50%);
+  border: 1px solid var(--glass-edge);
+  border-radius: 0.75rem;
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 -1px 0 oklch(1 0 0 / 0.3),
+    0 24px 56px -22px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  backdrop-filter: blur(36px) saturate(200%);
+}
+
+/* Smoked glass for panels laid directly over photography. */
+@utility glass-dark {
+  background-color: var(--glass-dark);
+  background-image: linear-gradient(135deg, var(--glass-dark-sheen), transparent 55%);
+  border: 1px solid var(--glass-dark-edge);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    inset 0 1px 0 var(--glass-dark-edge),
+    0 30px 60px -24px oklch(0 0 0 / 0.45);
+  color: var(--primary-foreground);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+
+@utility gutter {
+  @apply mx-auto w-full max-w-7xl px-5 md:px-10;
+}
