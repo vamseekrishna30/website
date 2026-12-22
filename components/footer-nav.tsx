@@ -134,7 +134,7 @@ export function FooterNav() {
               (isSuppliersActive || suppliersOpen) && 'text-bronze',
             )}
           >
-            Suppliers
+            Government Orders
             <ChevronUp
               className={cn(
                 'size-3.5 transition-transform duration-200',
@@ -147,7 +147,7 @@ export function FooterNav() {
           <div
             id="footer-suppliers-dropdown"
             role="menu"
-            aria-label="Suppliers menu"
+            aria-label="Government Orders menu"
             hidden={!suppliersOpen}
             className="absolute bottom-full left-0 z-20 mb-3 w-52 overflow-hidden rounded-xl border border-border bg-card p-1.5 text-foreground shadow-xl"
           >

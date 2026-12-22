@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, Globe, Mail, MapPin, Phone } from 'lucide-react'
 import { company, contact } from '@/lib/content'
 import { FooterNav } from './footer-nav'
 import { PhotoBackdrop } from './photo-backdrop'
@@ -42,6 +42,16 @@ export function Contact({ isPage = false }: { isPage?: boolean }) {
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
                   <span className="eyebrow">Email us</span>
                   <span className="font-serif text-xl [overflow-wrap:anywhere] md:text-2xl">{contact.email}</span>
+                </span>
+                <ArrowUpRight className="mt-1 size-5 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden />
+              </a>
+            </li>
+            <li className="border-b border-primary-foreground/15">
+              <a href={contact.website} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-5 py-6">
+                <Globe className="mt-1 size-5 shrink-0 text-bronze" aria-hidden />
+                <span className="flex min-w-0 flex-1 flex-col gap-1">
+                  <span className="eyebrow">Website</span>
+                  <span className="font-serif text-2xl">structace.in</span>
                 </span>
                 <ArrowUpRight className="mt-1 size-5 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden />
               </a>

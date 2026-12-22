@@ -180,7 +180,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
                     isSuppliersActive || suppliersOpen ? 'text-bronze' : 'text-foreground/80',
                   )}
                 >
-                  Suppliers
+                  Government Orders
                   <ChevronDown
                     className={cn(
                       'size-4 transition-transform duration-200',
@@ -193,7 +193,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
                 <div
                   id="suppliers-dropdown"
                   role="menu"
-                  aria-label="Suppliers menu"
+                  aria-label="Government Orders menu"
                   hidden={!suppliersOpen}
                   className="absolute left-0 top-full mt-4 w-56 overflow-hidden rounded-xl border border-border bg-card p-1.5 shadow-xl"
                 >
@@ -349,7 +349,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
                   isSuppliersActive && 'text-bronze',
                 )}
               >
-                Suppliers
+                Government Orders
                 <ChevronDown
                   className={cn(
                     'size-5 transition-transform duration-200',
