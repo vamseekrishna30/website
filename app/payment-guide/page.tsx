@@ -93,7 +93,7 @@ export default function PaymentGuidePage() {
           </Link>
           <ChevronRight className="size-3.5" aria-hidden />
           <Link href="/payment-details" className="transition-colors hover:text-bronze">
-            Payment Details
+            Government Fees
           </Link>
           <ChevronRight className="size-3.5" aria-hidden />
           <span className="font-medium text-foreground">Payment Guide</span>

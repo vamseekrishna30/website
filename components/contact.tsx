@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
-import { company, contact, navItems } from '@/lib/content'
+import { company, contact } from '@/lib/content'
+import { FooterNav } from './footer-nav'
 import { PhotoBackdrop } from './photo-backdrop'
 import { Reveal } from './reveal'
 import { InquiryForm } from './inquiry-form'
@@ -82,17 +83,7 @@ export function SiteFooter() {
           <p className="font-serif text-3xl">{company.name}</p>
           <p className="text-sm italic text-primary-foreground/60">{company.tagline}</p>
         </div>
-        <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-primary-foreground/80">
-            {navItems.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="hover:text-primary-foreground">
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <FooterNav />
       </div>
       <div className="gutter border-t border-primary-foreground/15 py-6 text-xs text-primary-foreground/60">
         © 2026 {company.name}. All Rights Reserved.

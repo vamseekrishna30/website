@@ -12,7 +12,7 @@ import {
 } from '@/data/payment-details'
 
 export const metadata: Metadata = {
-  title: 'Payment Details | Building Approval Charges',
+  title: 'Government Fees | Building Approval Charges',
   description:
     'Explore building approval charges, statutory fees and completion certificate application charges for High-Rise and Non-High-Rise Buildings.',
 }
@@ -27,7 +27,7 @@ export default function PaymentDetailsPage() {
   return (
     <InternalPage
       eyebrow="Statutory charges"
-      title="Payment Details"
+      title="Government Fees"
       description="Explore the applicable statutory charges and fee details for building approvals and completion certificate applications."
       image="/images/interior-concrete.png"
     >
@@ -37,7 +37,7 @@ export default function PaymentDetailsPage() {
             Home
           </Link>
           <ChevronRight className="size-3.5" aria-hidden />
-          <span className="font-medium text-foreground">Payment Details</span>
+          <span className="font-medium text-foreground">Government Fees</span>
         </nav>
 
         <Reveal className="flex flex-col gap-6 border-b border-border pb-10">
