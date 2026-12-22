@@ -104,5 +104,8 @@ export const navItems = [
 export const paymentMenuItems = [
   { href: '/payment-details', label: 'Payment Details' },
   { href: '/payment-guide', label: 'Payment Guide' },
+]
+
+export const suppliersMenuItems = [
   { href: '/government-orders', label: 'Government Orders' },
 ]

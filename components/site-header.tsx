@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { contact, navItems, paymentMenuItems } from '@/lib/content'
+import { contact, navItems, paymentMenuItems, suppliersMenuItems } from '@/lib/content'
 
 export function SiteHeader({ solid = false }: { solid?: boolean }) {
   const pathname = usePathname()
@@ -14,9 +14,13 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
   const [open, setOpen] = useState(false)
   const [paymentOpen, setPaymentOpen] = useState(false)
   const [mobilePaymentOpen, setMobilePaymentOpen] = useState(false)
+  const [suppliersOpen, setSuppliersOpen] = useState(false)
+  const [mobileSuppliersOpen, setMobileSuppliersOpen] = useState(false)
   const paymentRef = useRef<HTMLLIElement>(null)
+  const suppliersRef = useRef<HTMLLIElement>(null)
 
   const isPaymentActive = paymentMenuItems.some((item) => pathname === item.href)
+  const isSuppliersActive = suppliersMenuItems.some((item) => pathname === item.href)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -30,6 +34,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
       if (e.key === 'Escape') {
         setOpen(false)
         setPaymentOpen(false)
+        setSuppliersOpen(false)
       }
     }
     window.addEventListener('keydown', onKey)
@@ -37,18 +42,22 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
   }, [])
 
   useEffect(() => {
-    if (!paymentOpen) return
+    if (!paymentOpen && !suppliersOpen) return
     const onClickOutside = (e: MouseEvent) => {
       if (paymentRef.current && !paymentRef.current.contains(e.target as Node)) {
         setPaymentOpen(false)
       }
+      if (suppliersRef.current && !suppliersRef.current.contains(e.target as Node)) {
+        setSuppliersOpen(false)
+      }
     }
     document.addEventListener('mousedown', onClickOutside)
     return () => document.removeEventListener('mousedown', onClickOutside)
-  }, [paymentOpen])
+  }, [paymentOpen, suppliersOpen])
 
   useEffect(() => {
     setPaymentOpen(false)
+    setSuppliersOpen(false)
     setOpen(false)
   }, [pathname])
 
@@ -119,7 +128,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
                     isPaymentActive || paymentOpen ? 'text-bronze' : 'text-foreground/80',
                   )}
                 >
-                  Payment
+                  Approval Fees
                   <ChevronDown
                     className={cn(
                       'size-4 transition-transform duration-200',
@@ -157,7 +166,59 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
                 </div>
               </li>
 
-              {navItems.slice(3).map((item) => {
+              <li ref={suppliersRef} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={suppliersOpen}
+                  aria-controls="suppliers-dropdown"
+                  onClick={() => {
+                    setSuppliersOpen((v) => !v)
+                    setPaymentOpen(false)
+                  }}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm',
+                    isSuppliersActive || suppliersOpen ? 'text-bronze' : 'text-foreground/80',
+                  )}
+                >
+                  Suppliers
+                  <ChevronDown
+                    className={cn(
+                      'size-4 transition-transform duration-200',
+                      suppliersOpen && 'rotate-180',
+                    )}
+                    aria-hidden
+                  />
+                </button>
+
+                <div
+                  id="suppliers-dropdown"
+                  role="menu"
+                  aria-label="Suppliers menu"
+                  hidden={!suppliersOpen}
+                  className="absolute left-0 top-full mt-4 w-56 overflow-hidden rounded-xl border border-border bg-card p-1.5 shadow-xl"
+                >
+                  {suppliersMenuItems.map((item) => {
+                    const active = pathname === item.href
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        role="menuitem"
+                        aria-current={active ? 'page' : undefined}
+                        onClick={() => setSuppliersOpen(false)}
+                        className={cn(
+                          'block rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none',
+                          active ? 'bg-bronze/10 text-bronze' : 'text-foreground',
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    )
+                  })}
+                </div>
+              </li>
+
+              {navItems.slice(4).map((item) => {
                 const active = pathname === item.href
                 return (
                   <li key={item.href}>
@@ -240,7 +301,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
                   isPaymentActive && 'text-bronze',
                 )}
               >
-                Payment
+                Approval Fees
                 <ChevronDown
                   className={cn(
                     'size-5 transition-transform duration-200',
@@ -277,7 +338,55 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
               </div>
             </li>
 
-            {navItems.slice(3).map((item) => {
+            <li className="border-b border-border">
+              <button
+                type="button"
+                aria-expanded={mobileSuppliersOpen}
+                aria-controls="mobile-suppliers-menu"
+                onClick={() => setMobileSuppliersOpen((v) => !v)}
+                className={cn(
+                  'flex w-full items-center justify-between py-4 font-serif text-2xl',
+                  isSuppliersActive && 'text-bronze',
+                )}
+              >
+                Suppliers
+                <ChevronDown
+                  className={cn(
+                    'size-5 transition-transform duration-200',
+                    mobileSuppliersOpen && 'rotate-180',
+                  )}
+                  aria-hidden
+                />
+              </button>
+              <div
+                id="mobile-suppliers-menu"
+                hidden={!mobileSuppliersOpen}
+                className="flex flex-col gap-1 pb-4 pl-3"
+              >
+                {suppliersMenuItems.map((item) => {
+                  const active = pathname === item.href
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      aria-current={active ? 'page' : undefined}
+                      onClick={() => {
+                        setOpen(false)
+                        setMobileSuppliersOpen(false)
+                      }}
+                      className={cn(
+                        'block rounded-lg px-3 py-2.5 text-base font-medium transition-colors hover:bg-muted',
+                        active ? 'bg-bronze/10 text-bronze' : 'text-foreground',
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  )
+                })}
+              </div>
+            </li>
+
+            {navItems.slice(4).map((item) => {
               const active = pathname === item.href
               return (
                 <li key={item.href} className="border-b border-border last:border-b-0">
