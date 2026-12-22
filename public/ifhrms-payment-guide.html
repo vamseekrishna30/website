@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IFHRMS (Kalanjiyam) Payment Guide: Building Plan and Layout Approval | Struct ACE Engineers</title>
+  <meta
+    name="description"
+    content="Complete step-by-step IFHRMS (Kalanjiyam) payment guide with screenshots for Building Plan and Layout Approval applications on the Tamil Nadu Single Window Portal."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f3ee;
+      --surface: #fdfcfa;
+      --muted-bg: #eee9e1;
+      --ink: #2b2926;
+      --ink-soft: #5c5750;
+      --bronze: #8e6b48;
+      --bronze-soft: #f3ebe2;
+      --bronze-border: #d8c2a8;
+      --border: #dfd8ce;
+      --grid-line: rgba(142, 107, 72, 0.08);
+      --radius: 10px;
+      --shadow: 0 12px 32px -18px rgba(43, 41, 38, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(60rem 36rem at 88% -8%, rgba(142, 107, 72, 0.12), transparent 68%),
+        radial-gradient(48rem 32rem at 0% 100%, rgba(142, 107, 72, 0.08), transparent 68%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+      background-attachment: fixed;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--bronze);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(253, 252, 250, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-name {
+      font-family: "DM Serif Display", Georgia, serif;
+      font-size: 1.25rem;
+    }
+
+    .brand-sub {
+      margin-top: 3px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--ink-soft);
+    }
+
+    .header-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+
+    .header-link:hover {
+      border-color: var(--bronze);
+      color: var(--bronze);
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 3rem 0 1.75rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--bronze);
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-family: "DM Serif Display", Georgia, serif;
+      font-size: clamp(2rem, 4.4vw, 3rem);
+      line-height: 1.1;
+      font-weight: 400;
+    }
+
+    .lead {
+      margin: 0 0 1.4rem;
+      max-width: 68ch;
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.4rem;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #fdfcfa;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .btn-primary:hover {
+      background: var(--bronze);
+      color: #fdfcfa;
+      text-decoration: none;
+    }
+
+    .notice-box {
+      margin: 1.5rem 0 2rem;
+      padding: 1.25rem 1.4rem;
+      background: var(--bronze-soft);
+      border: 1px solid var(--bronze-border);
+      border-left: 4px solid var(--bronze);
+      border-radius: var(--radius);
+    }
+
+    .notice-title {
+      margin: 0 0 0.6rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--bronze);
+    }
+
+    .notice-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--ink);
+      font-size: 0.94rem;
+    }
+
+    .notice-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .notice-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .toc {
+      margin: 0 0 2rem;
+      padding: 1.25rem 1.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .toc-title {
+      margin: 0 0 0.75rem;
+      font-family: "DM Serif Display", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+    }
+
+    .toc-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.45rem 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .toc-grid a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      color: var(--ink);
+      padding: 0.2rem 0;
+    }
+
+    .toc-grid a:hover {
+      color: var(--bronze);
+      text-decoration: none;
+    }
+
+    .toc-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--bronze);
+      min-width: 1.4rem;
+    }
+
+    .sections {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding-bottom: 3rem;
+    }
+
+    details.guide-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-margin-top: 84px;
+    }
+
+    details.guide-section > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.35rem;
+      user-select: none;
+    }
+
+    details.guide-section > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.guide-section > summary:hover {
+      background: var(--muted-bg);
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--bronze);
+    }
+
+    .section-heading {
+      margin: 0;
+      font-family: "DM Serif Display", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .chevron {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      transition: transform 0.2s ease;
+    }
+
+    details.guide-section[open] > summary .chevron {
+      transform: rotate(180deg);
+      background: var(--bronze-soft);
+      border-color: var(--bronze-border);
+      color: var(--bronze);
+    }
+
+    .section-body {
+      padding: 0 1.35rem 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-body p {
+      margin: 0.9rem 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    h3 {
+      margin: 1.3rem 0 0.5rem;
+      font-family: "DM Serif Display", Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+    }
+
+    ol.steps {
+      margin: 0.75rem 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    ol.steps > li {
+      counter-increment: step;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 0.75rem;
+      align-items: start;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .step-row::before {
+      content: counter(step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fdfcfa;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    figure.screenshot-slot {
+      margin: 0.85rem 0 0 2.15rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    figure.screenshot-slot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+
+    figure.screenshot-slot img:last-of-type {
+      border-bottom: none;
+    }
+
+    figure.screenshot-slot figcaption {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--border);
+      background: var(--muted-bg);
+    }
+
+    .bank-list {
+      margin: 0.85rem 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .bank-list li {
+      padding: 0.75rem 0.95rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    ul.simple-list {
+      margin: 0.6rem 0;
+      padding-left: 1.25rem;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+    }
+
+    ul.simple-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      margin-top: 0.65rem;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--bronze);
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      padding: 0 1rem 0.9rem;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-answer p {
+      margin: 0.7rem 0 0;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(20, 18, 16, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 92vh;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.75rem 0;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 640px) {
+      figure.screenshot-slot {
+        margin-left: 0;
+      }
+
+      .section-heading {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Struct ACE Engineers">
+        <span class="brand-name">Struct ACE</span>
+        <span class="brand-sub">Engineers</span>
+      </a>
+      <a class="header-link" href="/">Back to Website</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Payment Guide &amp; Step-by-Step Manual &middot; Tamil Nadu</p>
+      <h1>IFHRMS (Kalanjiyam) Payment Guide: Building Plan and Layout Approval</h1>
+      <p class="lead">
+        This complete guide walks applicants in Tamil Nadu through paying Open Space Reservation
+        (OSR) and demand fees for Building Plan and Layout Approval applications on the Single
+        Window Portal using the IFHRMS (Kalanjiyam) payment gateway. Tap any screenshot to enlarge.
+      </p>
+      <a
+        class="btn-primary"
+        href="https://onlineppa.tn.gov.in"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open Single Window Portal &rarr;
+      </a>
+    </section>
+
+    <aside class="notice-box" aria-labelledby="important-notes-title">
+      <h2 class="notice-title" id="important-notes-title">Important Notes</h2>
+      <ul class="notice-list">
+        <li>Fees once paid are not refunded.</li>
+        <li>If a payment succeeded, do not pay again. Contact the SWP helpdesk first for any payment queries.</li>
+        <li>Screens on the official portal may differ from this guide.</li>
+        <li>Struct ACE is not the official government portal.</li>
+      </ul>
+    </aside>
+
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 class="toc-title" id="toc-title">Table of Contents</h2>
+      <ul class="toc-grid">
+        <li><a href="#before-you-start"><span class="toc-num">01</span> Before You Start: Login or Register</a></li>
+        <li><a href="#bp-osr"><span class="toc-num">02</span> Building Plan: OSR Payment Steps</a></li>
+        <li><a href="#bp-demand"><span class="toc-num">03</span> Building Plan: Demand Payment Steps</a></li>
+        <li><a href="#layout-osr"><span class="toc-num">04</span> Layout: OSR Payment Steps</a></li>
+        <li><a href="#layout-demand"><span class="toc-num">05</span> Layout: Demand Payment Steps</a></li>
+        <li><a href="#bank-options"><span class="toc-num">06</span> Bank Options Shown in IFHRMS</a></li>
+        <li><a href="#receipts"><span class="toc-num">07</span> Downloading Receipts &amp; After Payment</a></li>
+        <li><a href="#faq"><span class="toc-num">08</span> Frequently Asked Questions</a></li>
+      </ul>
+    </nav>
+
+    <div class="sections">
+      <details class="guide-section" id="before-you-start" open>
+        <summary>
+          <span class="summary-left">
+            <span class="section-tag">Section 1</span>
+            <h2 class="section-heading">Before You Start: Login or New Applicant Registration</h2>
+          </span>
+          <span class="chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <div class="section-body">
+          <ol class="steps">
+            <li>
+              <div class="step-row"><span>Go to <a href="https://onlineppa.tn.gov.in" target="_blank" rel="noopener noreferrer">https://onlineppa.tn.gov.in</a>.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s1-portal-search.png" alt="Opening the Tamil Nadu Single Window Portal" loading="lazy" />
+                <figcaption>Opening the Tamil Nadu Single Window Portal.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>On the portal home page, select <strong>Login</strong> to open the sign-in screen.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s1-portal-home.png" alt="Home page Login option" loading="lazy" />
+                <figcaption>Home page Login option.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>Enter your username, password, and captcha code. If you are a new citizen applicant, click <strong>New Applicant Registration</strong> to create an account first.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s1-login-blank.png" alt="Login form and New Applicant Registration link" loading="lazy" />
+                <figcaption>Login form and New Applicant Registration link.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>Click <strong>Login</strong> to enter your dashboard.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s1-login-filled.png" alt="Click Login to enter the dashboard" loading="lazy" />
+                <figcaption>Click Login to enter the dashboard.</figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="guide-section" id="bp-osr">
+        <summary>
+          <span class="summary-left">
+            <span class="section-tag">Section 2</span>
+            <h2 class="section-heading">Building Plan: OSR Payment Steps</h2>
+          </span>
+          <span class="chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <div class="section-body">
+          <ol class="steps">
+            <li>
+              <div class="step-row"><span>From the left menu, go to <strong>Building Plan &rarr; Building Plan Approval</strong>.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s2-bp-menu.png" alt="Navigate to Building Plan Approval" loading="lazy" />
+                <figcaption>Navigate to Building Plan Approval.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>Find your application on the list page and click the <strong>forward</strong> icon in the Action column.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s2-bp-list.png" alt="Select the forward icon for the application" loading="lazy" />
+                <figcaption>Select the forward icon for the application.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>Review the raised OSR fee details and click <strong>Make IFHRMS Payment</strong>.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s2-bp-osr-pay.png" alt="Click Make IFHRMS Payment" loading="lazy" />
+                <figcaption>Click Make IFHRMS Payment.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>When the confirmation pop-up asks to redirect to the payment gateway, click <strong>OK</strong>.</span></div>
+            </li>
+            <li>
+              <div class="step-row"><span>On the IFHRMS Payment Gateway Transaction page, verify your details and click <strong>Submit</strong>.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s2-bp-ifhrms-tx.png" alt="Verify details and click Submit" loading="lazy" />
+                <figcaption>Verify details and click Submit.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>On the IFHRMS (Kalanjiyam) challan screen, payment is online only. Choose a bank from the dropdown and click <strong>Confirm</strong>.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s2-bp-ifhrms-banks.png" alt="Select bank and click Confirm" loading="lazy" />
+                <figcaption>Select a bank and click Confirm.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>Sign in to your selected bank&rsquo;s gateway using your banking credentials and review the debit account details.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s2-bank-login.png" alt="Sign in to the selected bank gateway" loading="lazy" />
+                <img src="./images/manual/s2-bank-debit.png" alt="Debit account confirmation screen" loading="lazy" />
+                <figcaption>Sign in to the bank gateway and review account details.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>Enter the high security password (OTP) and click <strong>Confirm</strong>. The portal updates the status once completed.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s2-bank-otp.png" alt="Enter OTP security password and confirm" loading="lazy" />
+                <img src="./images/manual/s2-osr-success.png" alt="OSR payment success confirmation" loading="lazy" />
+                <figcaption>Confirm with security password to complete OSR payment.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>Download the OSR receipt from the <strong>Download</strong> option on the application list page. The file is then forwarded to the concerned district officer for demand generation.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s2-download-icon.png" alt="Download icon in the application list" loading="lazy" />
+                <img src="./images/manual/s2-download-list.png" alt="Building Plan Permission download list showing OSRA Fees Receipt" loading="lazy" />
+                <figcaption>Download the OSRA Fees Receipt.</figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="guide-section" id="bp-demand">
+        <summary>
+          <span class="summary-left">
+            <span class="section-tag">Section 3</span>
+            <h2 class="section-heading">Building Plan: Demand Payment Steps</h2>
+          </span>
+          <span class="chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <div class="section-body">
+          <ol class="steps">
+            <li>
+              <div class="step-row"><span>Go to <strong>Building Plan &rarr; Building Plan Approval</strong> and click the <strong>forward</strong> icon next to your application.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s2-bp-list.png" alt="Open demand payment from the approval list" loading="lazy" />
+                <figcaption>Open demand payment from the approval list.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>Review the three fee sections displayed: <strong>Department Head</strong>, <strong>Government Head</strong>, and <strong>Government Head Shelter</strong>.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s3-bp-demand.png" alt="Overview of the three demand payment sections" loading="lazy" />
+                <figcaption>Overview of the three demand payment sections.</figcaption>
+              </figure>
+            </li>
+          </ol>
+
+          <h3>Department Head Fee (&ldquo;Make SBI Payment&rdquo;)</h3>
+          <ol class="steps">
+            <li><div class="step-row"><span>Click <strong>Make SBI Payment</strong> under Department Head Payment Details and confirm redirect to the SBI Payment Gateway. Fees paid under the Department Head are remitted to the respective DTCP office.</span></div></li>
+          </ol>
+
+          <h3>Government Head Fee (&ldquo;Make IFHRMS Payment&rdquo;)</h3>
+          <ol class="steps">
+            <li>
+              <div class="step-row"><span>Click <strong>Make IFHRMS Payment</strong>. If you have PAN or Aadhaar numbers, you can enter them on the transaction page, verify all details, and click <strong>Submit</strong>.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s2-bp-ifhrms-tx.png" alt="Verify details and submit" loading="lazy" />
+                <figcaption>Verify details and submit.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>On the IFHRMS (Kalanjiyam) challan screen (online only), select a bank option and click <strong>Confirm</strong>. Complete the payment on the selected gateway (for example, card details &rarr; <strong>Continue</strong> &rarr; <strong>Pay now</strong>).</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s2-bp-ifhrms-banks.png" alt="Select a bank and confirm on the Kalanjiyam screen" loading="lazy" />
+                <figcaption>Select a bank and confirm on the Kalanjiyam screen.</figcaption>
+              </figure>
+            </li>
+          </ol>
+
+          <h3>Government Head Shelter Fee (IFHRMS)</h3>
+          <ol class="steps">
+            <li>
+              <div class="step-row"><span>Once Government Head fee payment completes, follow the same IFHRMS process for <strong>Government Head Shelter Details</strong>.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s3-bp-demand-success.png" alt="Demand payment success confirmation" loading="lazy" />
+                <figcaption>Demand payment success confirmation.</figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="guide-section" id="layout-osr">
+        <summary>
+          <span class="summary-left">
+            <span class="section-tag">Section 4</span>
+            <h2 class="section-heading">Layout: OSR Payment Steps</h2>
+          </span>
+          <span class="chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <div class="section-body">
+          <ol class="steps">
+            <li>
+              <div class="step-row"><span>From the left menu, go to <strong>Layout &rarr; Layout Approval</strong>.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s4-layout-menu.png" alt="Navigate to Layout Approval" loading="lazy" />
+                <figcaption>Navigate to Layout Approval.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>Find your application and click the <strong>forward</strong> icon in the Action column.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s4-layout-list.png" alt="Open the application from the list" loading="lazy" />
+                <figcaption>Open the application from the list.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>If submitting gift deed details, enter them and click <strong>Save &amp; Continue</strong>. To pay online, click <strong>Pay Now</strong> so <strong>Make IFHRMS Payment</strong> is enabled, then click it and confirm <strong>OK</strong> on the redirect pop-up.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s4-layout-osr.png" alt="Choose Pay Now and click Make IFHRMS Payment" loading="lazy" />
+                <figcaption>Choose Pay Now and click Make IFHRMS Payment.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>Verify details on the IFHRMS transaction page, click <strong>Submit</strong>, select a bank (online only), click <strong>Confirm</strong>, and complete the bank login and OTP confirmation.</span></div>
+            </li>
+            <li>
+              <div class="step-row"><span>Download the OSR receipt from the <strong>Download</strong> option. Once completed, the file is forwarded to the concerned district officer for demand generation.</span></div>
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="guide-section" id="layout-demand">
+        <summary>
+          <span class="summary-left">
+            <span class="section-tag">Section 5</span>
+            <h2 class="section-heading">Layout: Demand Payment Steps</h2>
+          </span>
+          <span class="chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <div class="section-body">
+          <ol class="steps">
+            <li>
+              <div class="step-row"><span>Go to <strong>Layout &rarr; Layout Approval</strong>, click the <strong>forward</strong> icon, and review <strong>Department Head</strong> and <strong>Government Head</strong> fee sections.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s5-layout-demand.png" alt="Department Head and Government Head sections" loading="lazy" />
+                <figcaption>Department Head and Government Head sections.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span><strong>Department Head:</strong> Click <strong>Make SBI Payment</strong> and complete payment via the SBI Payment Gateway. The fee is remitted to the respective DTCP office.</span></div>
+            </li>
+            <li>
+              <div class="step-row"><span><strong>Government Head:</strong> Click <strong>Make IFHRMS Payment</strong>, enter PAN/Aadhaar if available, verify details, and click <strong>Submit</strong>.</span></div>
+              <figure class="screenshot-slot">
+                <img src="./images/manual/s5-layout-ifhrms-tx.png" alt="Verify details and click Submit" loading="lazy" />
+                <figcaption>Verify details and click Submit.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="step-row"><span>Select a bank option on the IFHRMS (Kalanjiyam) screen (online only), click <strong>Confirm</strong>, and complete payment on the selected gateway. Once completed, download both demand receipts from the <strong>Download</strong> option.</span></div>
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="guide-section" id="bank-options">
+        <summary>
+          <span class="summary-left">
+            <span class="section-tag">Section 6</span>
+            <h2 class="section-heading">Bank Options Shown in IFHRMS</h2>
+          </span>
+          <span class="chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <div class="section-body">
+          <p>On the IFHRMS (Kalanjiyam) payment screen, payment is online only. These six options appear in the dropdown:</p>
+          <ul class="bank-list">
+            <li>Any bank &ndash; NEFT/RTGS (RBI)</li>
+            <li>State Bank of India</li>
+            <li>Bank of Baroda</li>
+            <li>Indian Overseas Bank</li>
+            <li>Indian Bank</li>
+            <li>Canara Bank</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="guide-section" id="receipts">
+        <summary>
+          <span class="summary-left">
+            <span class="section-tag">Section 7</span>
+            <h2 class="section-heading">Downloading Receipts &amp; What Happens After Payment</h2>
+          </span>
+          <span class="chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <div class="section-body">
+          <h3>Downloading Your Receipts</h3>
+          <ol class="steps">
+            <li><div class="step-row"><span>Return to your application list under <strong>Building Plan Approval</strong> or <strong>Layout Approval</strong> and click the <strong>Download</strong> icon in the Action column.</span></div></li>
+            <li><div class="step-row"><span>After OSR payment, download the <strong>OSRA Fees Receipt</strong> (Government of Tamil Nadu E-Challan). After demand payment, download both <strong>Department Head</strong> and <strong>Government Head</strong> receipts (including Shelter Fee where applicable).</span></div></li>
+          </ol>
+          <h3>What Happens After Payment</h3>
+          <ul class="simple-list">
+            <li><strong>After OSR payment:</strong> The file is forwarded to the concerned district officer for demand generation.</li>
+            <li><strong>After demand payment:</strong> The file is forwarded to the concerned DTCP official for providing Planning Permission.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="guide-section" id="faq">
+        <summary>
+          <span class="summary-left">
+            <span class="section-tag">Section 8</span>
+            <h2 class="section-heading">Frequently Asked Questions</h2>
+          </span>
+          <span class="chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <div class="section-body">
+          <details class="faq-item">
+            <summary>1. Where do I start the payment process?</summary>
+            <div class="faq-answer"><p>Start at the Tamil Nadu Single Window Portal: <a href="https://onlineppa.tn.gov.in" target="_blank" rel="noopener noreferrer">https://onlineppa.tn.gov.in</a>. Log in with your existing account, or use <strong>New Applicant Registration</strong> to create one.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>2. What is the difference between &ldquo;Make SBI Payment&rdquo; and &ldquo;Make IFHRMS Payment&rdquo;?</summary>
+            <div class="faq-answer"><p><strong>Make SBI Payment</strong> is used for Department Head fees remitted to the respective DTCP office. <strong>Make IFHRMS Payment</strong> is used for OSR fees, Government Head fees, and Government Head Shelter fees through IFHRMS (Kalanjiyam).</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>3. Can I pay offline using cash or a cheque through IFHRMS?</summary>
+            <div class="faq-answer"><p>No. Payment on the IFHRMS (Kalanjiyam) screen is online only using one of the six listed bank options.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>4. What should I do if I already paid and am unsure whether to pay again?</summary>
+            <div class="faq-answer"><p>If a payment succeeded, do not pay again. Fees once paid are not refunded. Contact the SWP helpdesk first for payment queries.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>5. Where can I download my E-Challan and demand receipts?</summary>
+            <div class="faq-answer"><p>Open your application list under <strong>Building Plan Approval</strong> or <strong>Layout Approval</strong> and click the <strong>Download</strong> icon in the Action column.</p></div>
+          </details>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin:0;">Struct ACE is not the official government portal. Live screens may differ.</p>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      document.addEventListener('click', function (e) {
+        var img = e.target.closest('figure.screenshot-slot img');
+        if (img) {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightbox.classList.add('open');
+        } else if (e.target === lightbox || e.target === lightboxImg) {
+          lightbox.classList.remove('open');
+          lightboxImg.src = '';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

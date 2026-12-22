@@ -57,6 +57,12 @@ export default function PaymentDetailsPage() {
                 {link.label}
               </a>
             ))}
+            <Link
+              href="/payment-guide"
+              className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-bronze"
+            >
+              IFHRMS Payment Guide
+            </Link>
           </nav>
         </Reveal>
 

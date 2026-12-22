@@ -97,8 +97,12 @@ export const navItems = [
   { href: '/#about', label: 'About' },
   { href: '/services', label: 'Services' },
   { href: '/projects', label: 'Projects' },
-  { href: '/payment-details', label: 'Payment Details' },
   { href: '/suppliers', label: 'Suppliers' },
-  { href: '/clients', label: 'Clients' },
   { href: '/contact', label: 'Contact' },
+]
+
+export const paymentMenuItems = [
+  { href: '/payment-details', label: 'Payment Details' },
+  { href: '/payment-guide', label: 'Payment Guide' },
+  { href: '/government-orders', label: 'Government Orders' },
 ]
